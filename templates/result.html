@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="card shadow p-4 text-center">
+
+        <h2 class="mb-4">Prediction Result</h2>
+
+        <p><strong>Age:</strong> {{ age }}</p>
+        <p><strong>Income:</strong> {{ income }}</p>
+        <p><strong>Loan:</strong> {{ loan }}</p>
+
+        <hr>
+
+        <h4>Probability of Default</h4>
+        <h2 class="mb-3">{{ probability }}</h2>
+
+        {% if risk == "LOW RISK" %}
+            <div class="alert alert-success">
+                {{ risk }}
+            </div>
+        {% elif risk == "MEDIUM RISK" %}
+            <div class="alert alert-warning">
+                {{ risk }}
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                {{ risk }}
+            </div>
+        {% endif %}
+
+        <a href="/" class="btn btn-secondary mt-3">
+            Back
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>
